@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise API - reject</title>
+</head>
+
+<body>
+    <script>
+
+        // 无论传入什么，都将返回失败结果的 Promise 对象
+        // PromiseResult 为传入的参数（执行后的结果）
+        let p1 = Promise.reject(111)
+        console.log(p1)
+
+        let p2 = Promise.reject(
+            new Promise((resolve, reject) => {
+                resolve('OK')
+            })
+        )
+        console.log(p2)
+
+        let p3 = Promise.reject(
+            new Promise((resolve, reject) => {
+                reject('wrong')
+            })
+            // 这里需要 catch，catch 之后结果不是失败的结果了
+            // 应该变成 catch 之后一个 成功结果的 Promise 对象
+                // .catch(reason => {
+                //     // do nothing
+                // })
+        )
+        console.log(p3)
+
+        let p4 = Promise.reject(
+            new Promise((resolve, reject) => {
+                console.log(444)
+            })
+        )
+        console.log(p4)
+
+
+        p1.catch(reason => {
+            // do nothing
+        })
+        p2.catch(reason => {
+            // do nothing
+        })
+        p3.catch(reason => {
+            // do nothing
+        })
+        p4.catch(reason => {
+            // do nothing
+        })
+    </script>
+</body>
+
+</html>

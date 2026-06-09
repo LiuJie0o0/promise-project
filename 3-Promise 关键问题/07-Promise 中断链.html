@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise 中断链</title>
+</head>
+
+<body>
+    <script>
+        let p = new Promise((resolve, reject) => {
+            resolve('success')
+        })
+
+        p.then(value => {
+            console.log(111)
+            // 有且只有一种方式，返回 pending 状态的 Promise 对象
+            return new Promise(() => { })
+        }).then(value => {
+            console.log(222)
+        }).then(value => {
+            console.log(333)
+        }).then(value => {
+            console.log(444)
+        }).catch(reason => {
+            console.warn(reason)
+        })
+    </script>
+</body>
+
+</html>

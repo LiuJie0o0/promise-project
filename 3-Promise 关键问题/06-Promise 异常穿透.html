@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise 异常穿透</title>
+</head>
+
+<body>
+    <script>
+
+        let p = new Promise((resolve, reject) => {
+            resolve('success')
+        })
+
+        p.then(value => {
+            console.log(111)
+        }).then(value => {
+            console.log(222)
+        }).then(value => {
+            console.log(333)
+        }).then(value => {
+            console.log(444)
+        }).catch(reason => {
+            console.warn(reason)
+        })
+    </script>
+</body>
+
+</html>

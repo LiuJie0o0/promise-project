@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise API - all</title>
+</head>
+
+<body>
+    <script>
+        // 包含多个 Promise
+        // 返回一个新的 Promise 对象，只有所有成功才成功；只要有一个失败就直接失败
+
+        let p1 = new Promise((resolve, reject) => {
+            resolve('success')
+        })
+        let p2 = Promise.resolve('OK')
+        let p3 = Promise.reject('wrong')
+
+        let result = Promise.all([p1, p2, p3])
+        console.log(result)
+
+    </script>
+</body>
+
+</html>

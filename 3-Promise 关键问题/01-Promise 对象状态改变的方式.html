@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promise 对象状态改变的方式</title>
+</head>
+
+<body>
+    <script>
+
+        let p = new Promise((resolve, reject) => {
+            // 1.resolve 函数
+            // resolve('success') // pending => fulfilled
+            // 2.reject 函数
+            // reject('wrong') // pending => rejected
+            // 3.抛出错误
+            throw 'Error'
+        })
+
+        console.log(p)
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <script src="./Promise.js"></script>
+</head>
+
+<body>
+    <script>
+
+        let p = new Promise((resolve, reject) => {
+            // resolve('success')
+            // reject('wrong')
+            throw 'error'
+        })
+
+        console.log(p)
+
+        // let result = p.then(value => {
+        //     console.log(value)
+        // }, reason => {
+        //     console.warn(reason)
+        // })
+        // console.log(result)
+
+        // p.then(value => {
+        //     console.log(value)
+        // }, reason => {
+        //     console.warn(reason)
+        // })
+
+    </script>
+</body>
+
+</html>
